@@ -11,6 +11,16 @@
 namespace abyss {
 
 // 在这里声明你的管理类
+class ArmyManager
+{
+private:
+    std::vector<std::unique_ptr<Unit>> heroes_;
+    std::vector<std::unique_ptr<Unit>> enemies_;
+
+public:
+    void AddHero(std::unique_ptr<Unit> hero);
+    void AddEnemy(std::unique_ptr<Unit> enemy);
+};
 
 }  // namespace abyss
 

@@ -54,3 +54,18 @@ set_target_properties(legion PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY
 
 # cmake -S . -B build-ninja -G Ninja
 # cmake --build build-ninja -j 8
+
+# git init
+
+# @"
+# build/
+# build-ninja/
+# *.exe
+# *.a
+# "@ | Set-Content .gitignore
+
+# git add CMakeLists.txt .gitignore include/ src/
+# git commit -m "001-完善CMakeLists.txt" 
+# git branch -M main
+# git remote add origin https://github.com/Mavicer/ckyf-C-Visual-Assessment.git
+# git push -u origin main
