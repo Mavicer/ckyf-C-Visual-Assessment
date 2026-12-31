@@ -15,4 +15,18 @@ void ArmyManager::AddEnemy(std::unique_ptr<Unit> enemy)
     enemies_.push_back(std::move(enemy));
 }
 
+std::vector<Unit*> ArmyManager::AliveOf(bool hero_side)
+{
+    std::vector<Unit*> result;
+
+    auto& units = hero_side ? heroes_ : enemies_;
+
+    for (const auto& unit : units)
+    {
+        if(unit->Alive())
+        result.push_back(unit.get());
+    }
+    return result;
+}
+
 } // namespace abyss

@@ -20,8 +20,7 @@ public:
 
     int Power() const override 
     { return atk_; }
-    void OnTurn(BattleContext& ctx) override
-    { (void)ctx; }
+    void OnTurn(BattleContext& ctx) override;
 
     int TakeDamage(int damage) override;
 };
@@ -39,8 +38,7 @@ public:
 
     int Power() const override 
     { return atk_; }
-    void OnTurn(BattleContext& ctx) override
-    { (void)ctx; }
+    void OnTurn(BattleContext& ctx) override;
 
     int TakeDamage(int damage) override;
 };

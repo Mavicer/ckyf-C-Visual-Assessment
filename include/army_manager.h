@@ -20,6 +20,9 @@ private:
 public:
     void AddHero(std::unique_ptr<Unit> hero);
     void AddEnemy(std::unique_ptr<Unit> enemy);
+
+    //查询指定阵营的存活单位
+    std::vector<Unit*> AliveOf(bool hero_side);
 };
 
 }  // namespace abyss
