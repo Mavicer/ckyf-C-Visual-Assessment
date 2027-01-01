@@ -27,6 +27,11 @@ void Stage2(ArmyManager& army)
     army.AddEnemy(std::make_shared<Sg>("sg2"));
 }
 
+void Stage3(ArmyManager& army)
+{
+    army.AddEnemy(std::make_shared<Dragon>("dragon"));
+}
+
 void SpawnHeroes(ArmyManager& army)
 {
     army.AddHero(std::make_unique<Warrior>("warrior"));

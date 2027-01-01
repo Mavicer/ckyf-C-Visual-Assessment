@@ -92,7 +92,7 @@ namespace abyss {
             {target_1 = hero;}
         }
         if(target_1 != nullptr)
-        target_1->Heal(15);
+        target_1->Heal(16);
     }
 };
     

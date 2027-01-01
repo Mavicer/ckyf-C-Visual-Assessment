@@ -99,6 +99,20 @@ void RunAllStages()
     {
         return;
     }
+
+    //-----------------------------------
+    
+    StageMark(3, "深渊巨龙");
+
+    ArmyManager army3;
+
+    Stage3(army3);
+    SpawnHeroes(army3);
+    
+    if (RunBattle(army3) == false)
+    {
+        return;
+    }    
 }
 
 }// namespace abyss

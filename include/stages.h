@@ -12,6 +12,8 @@ void Stage1(ArmyManager& army);
 
 void Stage2(ArmyManager& army);
 
+void Stage3(ArmyManager& army);
+
 
 void SpawnHeroes(ArmyManager& army);
 }  // namespace abyss

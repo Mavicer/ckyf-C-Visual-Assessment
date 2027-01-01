@@ -101,6 +101,43 @@ public:
     int TakeDamage(int damage) override;
 };
 
+//龙
+class Dragon : public Unit
+{
+private:
+    double physical_resistance_;
+public:
+    Dragon(std::string id):
+    Unit(id,"深渊巨龙",360,32),physical_resistance_(0){}
+
+    bool IsHero() const override
+    { return 0; }
+    int Power() const override 
+    { return atk_; }
+    void OnTurn(BattleContext& ctx) override;
+
+    int TakeDamage(int damage) override;
+};
+
+//龙灵
+class Soul : public Unit
+{
+private:
+    double physical_resistance_;
+public:
+    Soul(std::string id):
+    Unit(id,"龙灵",90,28),physical_resistance_(0.3){}
+
+    bool IsHero() const override
+    { return 0; }
+    int Power() const override 
+    { return atk_; }
+    void OnTurn(BattleContext& ctx) override;
+
+    int TakeDamage(int damage) override;
+};
+
+
 }  // namespace abyss
 
 #endif  // ENEMY_H_
