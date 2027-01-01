@@ -242,15 +242,41 @@ void Sg::OnTurn(BattleContext& ctx)
 
     void Dragon::OnTurn(BattleContext& ctx)
     {
+        turn_count_++;
+
+        if (turn_count_ > 1 && (turn_count_ - 1) % 4 == 0)
+        {round_count_++;}
+
+        if(round_count_ % 3 == 0)
+        {
+            //冰霜形态
+            physical_resistance_ = 0.5;
+            atk_ = int(32 * 0.7);
+        }
+
+        if(round_count_ % 3 == 1)
+        {
+            //烈焰形态
+            physical_resistance_ = 0;
+            atk_ = int(32 * 1.5);
+        }
+
+        if(round_count_ % 3 == 2)
+        {
+            //岩石形态
+            physical_resistance_ = 0.1;
+            atk_ = 32;
+        }
+
         std::vector<Unit*> heroes = ctx.AliveOf(1);
 
         if (heroes.empty())
         {return;}
 
         // 先默认指向第一个英雄
-        Unit* target = heroes[0];
 
-        // 如果盾手还活着，优先攻击盾手
+        Unit* target = heroes[0];
+        
         for (Unit* hero : heroes)
         {
             if (hero->Id() == "shield")
@@ -260,7 +286,6 @@ void Sg::OnTurn(BattleContext& ctx)
             }
         }
 
-        // 执行攻击
         int damage = target->TakeDamage(Power());
 
         Attack(Id(), target->Id(), damage); //report
@@ -268,12 +293,34 @@ void Sg::OnTurn(BattleContext& ctx)
         if (target->Alive() == 0)
         {
             Die(target->Id());
-        }        
+        }
+
+        if (turn_count_ > 1 && (turn_count_ - 1) % 4 == 0)
+        {
+            std::vector<Unit*> heroes = ctx.AliveOf(1);
+
+            Unit* target = nullptr;
+
+            for (Unit* hero : heroes)
+            {
+                if (target == nullptr || hero->Hp() > target->Hp())
+                {
+                    target = hero;
+                }
+            }
+
+            if (target != nullptr)
+            {
+                ctx.Petrify(target->Id(), 2);
+            }
+        }
     }
 
     int Dragon::TakeDamage(int damage)
     {
-        const int actual = std::min(damage,hp_);
+        const int actual = std::min(
+            int(damage * (1 - physical_resistance_)), hp_);
+
         hp_ -= actual;
         return actual;
     }

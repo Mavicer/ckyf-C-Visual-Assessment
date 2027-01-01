@@ -33,7 +33,10 @@ public:
     }
 
     void Petrify(const std::string& unit_id, int turns) override
-    {}
+    {
+        Msg(unit_id + " 被石化，持续 " 
+            + std::to_string(turns) + " 回合");
+    }
 };
 
 bool RunBattle(ArmyManager& army)

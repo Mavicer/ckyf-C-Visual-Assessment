@@ -105,10 +105,15 @@ public:
 class Dragon : public Unit
 {
 private:
+    int turn_count_;
+    int round_count_;
     double physical_resistance_;
 public:
     Dragon(std::string id):
-    Unit(id,"深渊巨龙",360,32),physical_resistance_(0){}
+    Unit(id,"深渊巨龙",360,32),
+    physical_resistance_(0),
+    turn_count_(0),
+    round_count_(0){}
 
     bool IsHero() const override
     { return 0; }
