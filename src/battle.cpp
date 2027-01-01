@@ -14,6 +14,8 @@ class BattleField : public BattleContext
 {
 private:
     ArmyManager& army_;
+    std::string petrified_id_;
+    int petrified_num_;
 
 public:
     BattleField(ArmyManager& army) : army_(army) {}
@@ -34,8 +36,22 @@ public:
 
     void Petrify(const std::string& unit_id, int turns) override
     {
-        Msg(unit_id + " 被石化，持续 " 
-            + std::to_string(turns) + " 回合");
+        petrified_id_ = unit_id;
+        petrified_num_ = turns;
+        Msg(unit_id + " 被石化，持续 " + std::to_string(turns) + " 回合");
+    }
+
+    bool SkipTurn(const std::string& unit_id)
+    {
+        if (unit_id == petrified_id_ && petrified_num_ > 0)
+        {
+            petrified_num_--;
+            return 1;
+        }
+        else
+        {
+            return 0;
+        }
     }
 };
 
@@ -50,6 +66,10 @@ bool RunBattle(ArmyManager& army)
 
         for (Unit* hero : heroes)
         {
+            if (battlefield.SkipTurn(hero->Id()))
+            {
+                continue;
+            }
             hero->OnTurn(battlefield);
         }
 
@@ -111,7 +131,7 @@ void RunAllStages()
 
     Stage3(army3);
     SpawnHeroes(army3);
-    
+
     if (RunBattle(army3) == false)
     {
         return;

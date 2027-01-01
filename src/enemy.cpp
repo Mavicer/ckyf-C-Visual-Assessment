@@ -314,6 +314,13 @@ void Sg::OnTurn(BattleContext& ctx)
                 ctx.Petrify(target->Id(), 2);
             }
         }
+
+        if(Hp() <= 90 && soul_time_ > 0)
+        {
+            soul_time_--;
+            Heal(max_hp_ - hp_);
+            ctx.SpawnEnemyUnit(std::make_shared<Soul>("soul"));
+        }
     }
 
     int Dragon::TakeDamage(int damage)
@@ -329,6 +336,20 @@ void Sg::OnTurn(BattleContext& ctx)
 
     void Soul::OnTurn(BattleContext& ctx)
     {
+        std::vector<Unit*> heroes_1 = ctx.AliveOf(1);
+
+        for(Unit* hero : heroes_1)
+        {
+            int damage = hero -> Unit::TakeDamage(20);
+
+            Attack(Id(), hero->Id(), damage);
+
+            if (!hero->Alive())
+            {
+                Die(hero->Id());
+            }
+        }
+
         std::vector<Unit*> heroes = ctx.AliveOf(1);
 
         if (heroes.empty())
@@ -360,7 +381,7 @@ void Sg::OnTurn(BattleContext& ctx)
 
     int Soul::TakeDamage(int damage)
     {
-        const int actual = std::min(damage,hp_);
+        const int actual = std::min(int(damage * 0.7),hp_);
         hp_ -= actual;
         return actual;
     }
