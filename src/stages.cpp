@@ -3,8 +3,29 @@
 // 每一关的敌人名单与数值见左侧任务简报的「关卡设计表」。
 // 你要自己设计一种数据结构，把三关的配置表达出来。
 
+#include "stages.h"
+#include "enemy.h"
+#include <memory>
+#include "robot.h"
+
 namespace abyss {
 
+void Stage1(ArmyManager& army)
+{
+    army.AddEnemy(std::make_unique<Goblin>("gob1"));
+    army.AddEnemy(std::make_unique<Goblin>("gob2"));
+
+    army.AddEnemy(std::make_unique<SkeletonArcher>("a1"));
+    army.AddEnemy(std::make_unique<SkeletonArcher>("a2"));
+    army.AddEnemy(std::make_unique<SkeletonArcher>("a3"));
+}
+
+void SpawnHeroes(ArmyManager& army)
+{
+    army.AddHero(std::make_unique<Warrior>("warrior"));
+    army.AddHero(std::make_unique<Shield>("shield"));
+    army.AddHero(std::make_unique<Cleric>("cleric"));
+}
 // 在这里定义三关的配置
 
 }  // namespace abyss

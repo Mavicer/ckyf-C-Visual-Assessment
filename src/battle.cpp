@@ -3,6 +3,7 @@
 #include "enemy.h"
 #include "robot.h"
 #include "report.h"
+#include "stages.h"
 
 
 #include <memory>
@@ -33,55 +34,51 @@ public:
     {}
 };
 
-void RunAllStages()
+bool RunBattle(ArmyManager& army)
 {
-    ArmyManager army;
-
-    // 第一关：敌军登场
-    army.AddEnemy(std::make_unique<Goblin>("gob1"));
-    army.AddEnemy(std::make_unique<Goblin>("gob2"));
-
-    army.AddEnemy(std::make_unique<SkeletonArcher>("a1"));
-    army.AddEnemy(std::make_unique<SkeletonArcher>("a2"));
-    army.AddEnemy(std::make_unique<SkeletonArcher>("a3"));
-
-    army.AddHero(std::make_unique<Warrior>("warrior"));
-    army.AddHero(std::make_unique<Shield>("shield"));
-    army.AddHero(std::make_unique<Cleric>("cleric"));
-    
-
     BattleField battlefield(army);
 
     while (true)
     {
         // 我方行动
-        std::vector<Unit*> heroes = army.AliveOf(1);
+        std::vector<Unit*> heroes = army.AliveOf(true);
 
         for (Unit* hero : heroes)
         {
             hero->OnTurn(battlefield);
         }
 
-        // 敌军全灭
-        if (army.AliveOf(0).empty())
+        // 敌军全灭，我方胜利
+        if (army.AliveOf(false).empty())
         {
-            break;
+            return true;
         }
 
         // 敌方行动
-        std::vector<Unit*> enemies = army.AliveOf(0);
+        std::vector<Unit*> enemies = army.AliveOf(false);
 
         for (Unit* enemy : enemies)
         {
             enemy->OnTurn(battlefield);
         }
 
-        // 我军全灭
-        if (army.AliveOf(1).empty())
+        // 我军全灭，我方失败
+        if (army.AliveOf(true).empty())
         {
-            break;
+            return false;
         }
     }
+}
+
+void RunAllStages()
+{
+    ArmyManager army;
+
+    Stage1(army);
+    SpawnHeroes(army);
+    RunBattle(army);
+
+    
 }
 
 }// namespace abyss
