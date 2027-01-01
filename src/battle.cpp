@@ -28,7 +28,9 @@ public:
     {}
 
     void SpawnEnemyUnit(std::shared_ptr<Unit> unit) override
-    {}
+    {
+        army_.AddEnemy(unit);
+    }
 
     void Petrify(const std::string& unit_id, int turns) override
     {}
@@ -92,6 +94,11 @@ void RunAllStages()
 
     Stage2(army2);
     SpawnHeroes(army2);
+    
+    if (RunBattle(army2) == false)
+    {
+        return;
+    }
 }
 
 }// namespace abyss

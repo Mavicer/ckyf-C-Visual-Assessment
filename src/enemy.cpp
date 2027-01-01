@@ -1,6 +1,7 @@
 #include "enemy.h"
 #include <algorithm>
 #include "report.h"
+#include <string>
 
 namespace abyss {
 
@@ -94,7 +95,63 @@ int Mage::TakeDamage(int damage)
 
 void Mage::OnTurn(BattleContext& ctx)
 {
-    (void)ctx;
+    std::vector<Unit*> heroes = ctx.AliveOf(1);
+
+    if (heroes.empty())
+    {return;}
+
+    // 先默认指向第一个英雄
+    Unit* target = heroes[0];
+
+    // 如果盾手还活着，优先攻击盾手
+    for (Unit* hero : heroes)
+    {
+        if (hero->Id() == "shield")
+        {
+            target = hero;
+            break;
+        }
+    }
+
+    // 执行攻击
+    int damage = target->TakeDamage(Power());
+
+    Attack(Id(), target->Id(), damage); //report
+
+    if (target->Alive() == 0)
+    {
+        Die(target->Id());
+    }
+
+    std::vector<Unit*> enemies = ctx.AliveOf(0);
+
+    Unit *target_1 = nullptr; //准备一个治疗目标
+
+        for(Unit *enemy : enemies)
+        {
+            if(enemy->Hp() >= enemy->MaxHp())
+            {continue;}
+            if(target_1 == nullptr ||
+                target_1->Hp() > enemy->Hp())
+            {target_1 = enemy;}
+        }
+        if(target_1 != nullptr)
+        target_1->Heal(14);
+
+    turn_count_++;
+
+    std::vector<Unit*> enemies_1 = ctx.AliveOf(0);
+
+    if (turn_count_ % 3 == 0)
+    {
+        if (enemies_1.size() < 5)
+        {
+            summon_count_++;
+            //std::make_shared<Ss>("skel");
+            ctx.SpawnEnemyUnit(std::make_shared<Ss>
+                ("skel"+std::to_string(summon_count_)));
+        }
+    }
 }
 
 //----------------------------------------------------
@@ -108,7 +165,33 @@ int Ss::TakeDamage(int damage)
 
 void Ss::OnTurn(BattleContext& ctx)
 {
-    (void)ctx;
+    std::vector<Unit*> heroes = ctx.AliveOf(1);
+
+    if (heroes.empty())
+    {return;}
+
+    // 先默认指向第一个英雄
+    Unit* target = heroes[0];
+
+    // 如果盾手还活着，优先攻击盾手
+    for (Unit* hero : heroes)
+    {
+        if (hero->Id() == "shield")
+        {
+            target = hero;
+            break;
+        }
+    }
+
+    // 执行攻击
+    int damage = target->TakeDamage(Power());
+
+    Attack(Id(), target->Id(), damage); //report
+
+    if (target->Alive() == 0)
+    {
+        Die(target->Id());
+    }
 }
 
 //----------------------------------------------------
@@ -122,7 +205,33 @@ int Sg::TakeDamage(int damage)
 
 void Sg::OnTurn(BattleContext& ctx)
 {
-    (void)ctx;
+    std::vector<Unit*> heroes = ctx.AliveOf(1);
+
+    if (heroes.empty())
+    {return;}
+
+    // 先默认指向第一个英雄
+    Unit* target = heroes[0];
+
+    // 如果盾手还活着，优先攻击盾手
+    for (Unit* hero : heroes)
+    {
+        if (hero->Id() == "shield")
+        {
+            target = hero;
+            break;
+        }
+    }
+
+    // 执行攻击
+    int damage = target->TakeDamage(Power());
+
+    Attack(Id(), target->Id(), damage); //report
+
+    if (target->Alive() == 0)
+    {
+        Die(target->Id());
+    }
 }
 
 //----------------------------------------------------

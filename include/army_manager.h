@@ -15,11 +15,11 @@ class ArmyManager
 {
 private:
     std::vector<std::unique_ptr<Unit>> heroes_;
-    std::vector<std::unique_ptr<Unit>> enemies_;
+    std::vector<std::shared_ptr<Unit>> enemies_;
 
 public:
     void AddHero(std::unique_ptr<Unit> hero);
-    void AddEnemy(std::unique_ptr<Unit> enemy);
+    void AddEnemy(std::shared_ptr<Unit> enemy);
 
     //查询指定阵营的存活单位
     std::vector<Unit*> AliveOf(bool hero_side);

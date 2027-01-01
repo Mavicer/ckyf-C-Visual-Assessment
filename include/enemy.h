@@ -47,9 +47,14 @@ class Mage : public Unit
 {
 private:
     double physical_resistance_;
+    int turn_count_;
+    int summon_count_;
 public:
     Mage(std::string id):
-    Unit(id,"深渊法师",130,15),physical_resistance_(0){}
+    Unit(id,"深渊法师",130,15),
+    physical_resistance_(0),
+    turn_count_(0),
+    summon_count_(0){}
 
     bool IsHero() const override
     { return 0; }

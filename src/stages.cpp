@@ -12,19 +12,19 @@ namespace abyss {
 
 void Stage1(ArmyManager& army)
 {
-    army.AddEnemy(std::make_unique<Goblin>("gob1"));
-    army.AddEnemy(std::make_unique<Goblin>("gob2"));
+    army.AddEnemy(std::make_shared<Goblin>("gob1"));
+    army.AddEnemy(std::make_shared<Goblin>("gob2"));
 
-    army.AddEnemy(std::make_unique<SkeletonArcher>("a1"));
-    army.AddEnemy(std::make_unique<SkeletonArcher>("a2"));
-    army.AddEnemy(std::make_unique<SkeletonArcher>("a3"));
+    army.AddEnemy(std::make_shared<SkeletonArcher>("a1"));
+    army.AddEnemy(std::make_shared<SkeletonArcher>("a2"));
+    army.AddEnemy(std::make_shared<SkeletonArcher>("a3"));
 }
 
 void Stage2(ArmyManager& army)
 {
-    army.AddEnemy(std::make_unique<Mage>("mage"));
-    army.AddEnemy(std::make_unique<Sg>("sg1"));
-    army.AddEnemy(std::make_unique<Sg>("sg2"));
+    army.AddEnemy(std::make_shared<Mage>("mage"));
+    army.AddEnemy(std::make_shared<Sg>("sg1"));
+    army.AddEnemy(std::make_shared<Sg>("sg2"));
 }
 
 void SpawnHeroes(ArmyManager& army)

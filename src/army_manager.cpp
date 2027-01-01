@@ -9,7 +9,7 @@ void ArmyManager::AddHero(std::unique_ptr<Unit> hero)
     heroes_.push_back(std::move(hero));
 }
 
-void ArmyManager::AddEnemy(std::unique_ptr<Unit> enemy)
+void ArmyManager::AddEnemy(std::shared_ptr<Unit> enemy)
 {
     enemy->Announce();
     enemies_.push_back(std::move(enemy));
@@ -19,12 +19,21 @@ std::vector<Unit*> ArmyManager::AliveOf(bool hero_side)
 {
     std::vector<Unit*> result;
 
-    auto& units = hero_side ? heroes_ : enemies_;
-
-    for (const auto& unit : units)
+    if (hero_side)
     {
-        if(unit->Alive())
-        result.push_back(unit.get());
+        for (const auto& unit : heroes_)
+        {
+            if (unit->Alive())
+            result.push_back(unit.get());
+        }
+    }
+    else
+    {
+        for (const auto& unit : enemies_)
+        {
+            if (unit->Alive())
+            result.push_back(unit.get());
+        }
     }
     return result;
 }
