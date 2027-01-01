@@ -72,13 +72,26 @@ bool RunBattle(ArmyManager& army)
 
 void RunAllStages()
 {
-    ArmyManager army;
+    StageMark(1, "腐化前哨");
 
-    Stage1(army);
-    SpawnHeroes(army);
-    RunBattle(army);
+    ArmyManager army1;
 
-    
+    Stage1(army1);
+    SpawnHeroes(army1);
+
+    if (RunBattle(army1) == false)
+    {
+        return;
+    }
+
+    //-----------------------------------
+
+    StageMark(2, "深渊召唤");
+
+    ArmyManager army2;
+
+    Stage2(army2);
+    SpawnHeroes(army2);
 }
 
 }// namespace abyss

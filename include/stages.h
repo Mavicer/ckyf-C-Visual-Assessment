@@ -10,6 +10,9 @@ namespace abyss {
 // 在这里声明构造三关的函数
 void Stage1(ArmyManager& army);
 
+void Stage2(ArmyManager& army);
+
+
 void SpawnHeroes(ArmyManager& army);
 }  // namespace abyss
 

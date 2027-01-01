@@ -20,6 +20,13 @@ void Stage1(ArmyManager& army)
     army.AddEnemy(std::make_unique<SkeletonArcher>("a3"));
 }
 
+void Stage2(ArmyManager& army)
+{
+    army.AddEnemy(std::make_unique<Mage>("mage"));
+    army.AddEnemy(std::make_unique<Sg>("sg1"));
+    army.AddEnemy(std::make_unique<Sg>("sg2"));
+}
+
 void SpawnHeroes(ArmyManager& army)
 {
     army.AddHero(std::make_unique<Warrior>("warrior"));

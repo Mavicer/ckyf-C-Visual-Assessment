@@ -11,13 +11,6 @@ int Goblin::TakeDamage(int damage)
     hp_ -= actual;
     return actual;
 }
-    
-int SkeletonArcher::TakeDamage(int damage)
-{
-    const int actual = std::min(damage,hp_);
-    hp_ -= actual;
-    return actual;
-}
 
 void Goblin::OnTurn(BattleContext& ctx)
 {
@@ -50,6 +43,15 @@ void Goblin::OnTurn(BattleContext& ctx)
     }
 }
 
+//----------------------------------------------------
+    
+int SkeletonArcher::TakeDamage(int damage)
+{
+    const int actual = std::min(damage,hp_);
+    hp_ -= actual;
+    return actual;
+}
+
 void SkeletonArcher::OnTurn(BattleContext& ctx)
 {
     std::vector<Unit*> heroes = ctx.AliveOf(1);
@@ -80,5 +82,51 @@ void SkeletonArcher::OnTurn(BattleContext& ctx)
         Die(target->Id());
     }
 }
+
+//----------------------------------------------------
+
+int Mage::TakeDamage(int damage)
+{
+    const int actual = std::min(damage,hp_);
+    hp_ -= actual;
+    return actual;
+}
+
+void Mage::OnTurn(BattleContext& ctx)
+{
+    (void)ctx;
+}
+
+//----------------------------------------------------
+
+int Ss::TakeDamage(int damage)
+{
+    const int actual = std::min(damage,hp_);
+    hp_ -= actual;
+    return actual;
+}
+
+void Ss::OnTurn(BattleContext& ctx)
+{
+    (void)ctx;
+}
+
+//----------------------------------------------------
+
+int Sg::TakeDamage(int damage)
+{
+    const int actual = std::min(int(damage*(1 - physical_resistance_)),hp_);
+    hp_ -= actual;
+    return actual;
+}
+
+void Sg::OnTurn(BattleContext& ctx)
+{
+    (void)ctx;
+}
+
+//----------------------------------------------------
+
+
 
 }  // namespace abyss
