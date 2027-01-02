@@ -40,13 +40,7 @@ public:
 
     bool SkipTurn(const std::string& unit_id)
     {
-        if (unit_id == petrified_id_ && petrified_num_ > 0)
-        {
-            petrified_num_--;
-            return 1;
-        }
-        else
-        { return 0; }
+        return unit_id == petrified_id_ && petrified_num_ > 0;
     }
 
     //该函数获取的剩余石化回合数交给艾琳判断是否应该净化（仍然在battle.cpp中实现）
@@ -56,6 +50,14 @@ public:
     //净化函数：剩余石化回合数清零
     void Clean()
     { petrified_num_ = 0; }
+
+    void Tick()
+    {
+        if (petrified_num_ > 0)
+        {
+            petrified_num_--;
+        }
+    }
 };
 
 
@@ -70,16 +72,6 @@ bool RunBattle(ArmyManager& army)
 
     while (true)    
     {
-        //若有龙，每一回合一开始就完成切换，调用负责处理回合开始事务的BeginTurn
-        for (Unit* enemy : army.AliveOf(0))
-        {
-            if (enemy->Id() == "dragon")
-            {
-                ((Dragon*)enemy)->BeginTurn(battlefield);
-                break;
-            }
-        }
-
         std::vector<Unit*> enemies_0 = army.AliveOf(0);
         std::vector<Unit*> heroes_0 = army.AliveOf(1);
 
@@ -126,6 +118,8 @@ bool RunBattle(ArmyManager& army)
 
         for (Unit* enemy : enemies)
         { enemy->OnTurn(battlefield); }
+
+        battlefield.Tick();
 
         // 我军全灭?那我方失败
         if (army.AliveOf(1).empty())

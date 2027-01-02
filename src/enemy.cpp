@@ -121,19 +121,17 @@ void Mage::OnTurn(BattleContext& ctx)
     { Die(target->Id()); }
 
 
-// 治疗
-    std::vector<Unit*> enemies_1 = ctx.AliveOf(0);
+// 治疗,但是治疗英雄
+    std::vector<Unit*> heroes_1 = ctx.AliveOf(1);
     
     Unit *target_1 = nullptr; //准备一个治疗目标
 
-    for(Unit *enemy : enemies_1)
+    for(Unit *hero : heroes_1)
     {
-        if(enemy == this)
-        {continue;} //不治自己
-        if(enemy->Hp() >= enemy->MaxHp())
+        if(hero->Hp() >= hero->MaxHp())
         {continue;} //不治满血
-        if(target_1 == nullptr || target_1->Hp() > enemy->Hp())
-        {target_1 = enemy;} //找到比当前预备治疗对象还要残血的同伙更新对象
+        if(target_1 == nullptr || target_1->Hp() > hero->Hp())
+        {target_1 = hero;} //找到比当前预备治疗对象还要残血的英雄更新对象
     }
     if(target_1 != nullptr)
     target_1->Heal(14);
@@ -204,7 +202,7 @@ void Dragon::BeginTurn(BattleContext& ctx)
 {
     turn_count_++;
 
-    if (turn_count_ > 1 && (turn_count_ - 1) % 4 == 0)
+    if (turn_count_ > 1 && (turn_count_) % 4 == 0)
     {round_count_++;}
 
     if(round_count_ % 3 == 0)
@@ -228,7 +226,7 @@ void Dragon::BeginTurn(BattleContext& ctx)
         atk_ = 32;
     }
 
-    if (turn_count_ > 1 && (turn_count_ - 1) % 4 == 0)
+    if (turn_count_ > 1 && (turn_count_) % 4 == 0)
     {
         std::vector<Unit*> heroes = ctx.AliveOf(1);
 
@@ -249,6 +247,8 @@ void Dragon::BeginTurn(BattleContext& ctx)
 
 void Dragon::OnTurn(BattleContext& ctx)
 {
+    BeginTurn(ctx); 
+
     if(Hp() <= 90 && soul_time_ > 0)
     {   
         soul_time_--;

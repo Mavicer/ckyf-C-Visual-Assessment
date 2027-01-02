@@ -103,7 +103,7 @@ private:
 public:
     Dragon(std::string id):
     Unit(id,"深渊巨龙",360,32),
-    physical_resistance_(0),
+    physical_resistance_(0.5),
     turn_count_(0),
     round_count_(0),
     soul_time_(1){}
