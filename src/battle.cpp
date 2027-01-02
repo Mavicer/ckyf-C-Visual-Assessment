@@ -66,9 +66,28 @@ public:
 bool RunBattle(ArmyManager& army)
 {
     BattleField battlefield(army);
+    bool once_soul = 0;
 
     while (true)
     {
+        std::vector<Unit*> enemies_0 = army.AliveOf(false);
+        std::vector<Unit*> heroes_0 = army.AliveOf(true);
+
+        for (Unit* enemy :enemies_0)
+        {
+            if(enemy->Id() == "soul")
+            {
+                once_soul = 1;
+                break;
+            }
+        }
+
+        if (once_soul == 1)
+        {
+            for (Unit* hero : heroes_0)
+            {hero->Heal(12);}
+        }
+
         // 我方行动
         std::vector<Unit*> heroes = army.AliveOf(true);
 
