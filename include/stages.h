@@ -5,17 +5,17 @@
 #include "army_manager.h"
 #include "robot.h"
 
-namespace abyss {
+namespace abyss 
+{
 
 // 在这里声明构造三关的函数
+void SpawnHeroes(ArmyManager& army);
+
 void Stage1(ArmyManager& army);
 
 void Stage2(ArmyManager& army);
 
 void Stage3(ArmyManager& army);
-
-
-void SpawnHeroes(ArmyManager& army);
 }  // namespace abyss
 
 #endif  // STAGES_H_

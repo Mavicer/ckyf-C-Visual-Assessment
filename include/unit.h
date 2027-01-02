@@ -21,9 +21,10 @@
 
 namespace abyss {
 
-// 战场接口：你在 battle.cpp 里实现它，供单位在 OnTurn 中调用
-class BattleContext {
- public:
+// 战场接口：你在 battle.cpp 里实现它，供单位在 OnTurn 中调用，我在unit.h里
+class BattleContext 
+{
+public:
   virtual ~BattleContext() = default;
 
   // 在敌方阵营加入一个单位（会立即输出 SPAWN）

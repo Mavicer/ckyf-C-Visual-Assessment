@@ -17,19 +17,20 @@ inline void Msg(const std::string& text) {
 }
 
 // 单位阵亡。
-inline void Die(const std::string& id) {
+inline void Die(const std::string& id)
+{
   std::cout << "DIE " << id << '\n';
 }
 
 // 一次攻击。dmg 必须是**实际扣掉的血量**。
-inline void Attack(const std::string& attacker_id, const std::string& target_id,
-                   int dmg) {
-  std::cout << "ATTACK " << attacker_id << ' ' << target_id << ' ' << dmg
-            << '\n';
+inline void Attack(const std::string& attacker_id, const std::string& target_id, int dmg) 
+{
+  std::cout << "ATTACK " << attacker_id << ' ' << target_id << ' ' << dmg << '\n';
 }
 
 // 分段标记：三关之间用它分隔。
-inline void StageMark(int index, const std::string& name) {
+inline void StageMark(int index, const std::string& name)
+{
   std::cout << "STAGE " << index << ' ' << name << '\n';
 }
 

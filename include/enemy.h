@@ -6,7 +6,7 @@
 
 namespace abyss {
 
-//哥布林
+// 哥布林 ---------------------------------------------------
 class Goblin : public Unit
 {
 private:
@@ -15,16 +15,14 @@ public:
     Goblin(std::string id):
     Unit(id,"哥布林",55,16),physical_resistance_(0){}
 
-    bool IsHero() const override
-    { return 0; }
-    int Power() const override 
-    { return atk_; }
-    void OnTurn(BattleContext& ctx) override;
+    bool IsHero() const override { return 0; }
+    int Power() const override  { return atk_; }
 
+    void OnTurn(BattleContext& ctx) override;
     int TakeDamage(int damage) override;
 };
 
-//骷髅弓箭手
+// 骷髅弓箭手 ---------------------------------------------------
 class SkeletonArcher : public Unit
 {
 private:
@@ -33,22 +31,21 @@ public:
     SkeletonArcher(std::string id):
     Unit(id,"骷髅弓箭手",40,12),physical_resistance_(0){}
 
-    bool IsHero() const override
-    { return 0; }
-    int Power() const override 
-    { return atk_; }
+    bool IsHero() const override { return 0; }
+    int Power() const override  { return atk_; }
+    
     void OnTurn(BattleContext& ctx) override;
-
     int TakeDamage(int damage) override;
 };
 
-//深渊法师
+// 深渊法师 ---------------------------------------------------
 class Mage : public Unit
 {
 private:
     double physical_resistance_;
     int turn_count_;
-    int summon_count_;
+    //记录召唤骷髅的个数，用来给他们编号
+    int summon_count_;  
 public:
     Mage(std::string id):
     Unit(id,"深渊法师",130,15),
@@ -56,16 +53,14 @@ public:
     turn_count_(0),
     summon_count_(0){}
 
-    bool IsHero() const override
-    { return 0; }
-    int Power() const override 
-    { return atk_; }
-    void OnTurn(BattleContext& ctx) override;
+    bool IsHero() const override { return 0; }
+    int Power() const override { return atk_; }
 
+    void OnTurn(BattleContext& ctx) override;
     int TakeDamage(int damage) override;
 };
 
-//骨甲卫士
+// 骨甲卫士 ---------------------------------------------------
 class Sg : public Unit
 {
 private:
@@ -74,16 +69,14 @@ public:
     Sg(std::string id):
     Unit(id,"骨甲卫士",75,18),physical_resistance_(0.3){}
 
-    bool IsHero() const override
-    { return 0; }
-    int Power() const override 
-    { return atk_; }
+    bool IsHero() const override { return 0; }
+    int Power() const override  { return atk_; }
+    
     void OnTurn(BattleContext& ctx) override;
-
     int TakeDamage(int damage) override;
 };
 
-//召唤骷髅
+// 召唤骷髅 ---------------------------------------------------
 class Ss : public Unit
 {
 private:
@@ -92,22 +85,20 @@ public:
     Ss(std::string id):
     Unit(id,"召唤骷髅",35,11),physical_resistance_(0){}
 
-    bool IsHero() const override
-    { return 0; }
-    int Power() const override 
-    { return atk_; }
+    bool IsHero() const override { return 0; }
+    int Power() const override  { return atk_; }
+    
     void OnTurn(BattleContext& ctx) override;
-
     int TakeDamage(int damage) override;
 };
 
-//龙
+// 巨龙 ---------------------------------------------------
 class Dragon : public Unit
 {
 private:
-    int turn_count_;
-    int round_count_;
-    int soul_time_;
+    int turn_count_;    //回合统计
+    int round_count_;   //形态切换周期统计
+    int soul_time_;     //剩余能召唤龙灵的次数，
     double physical_resistance_;
 public:
     Dragon(std::string id):
@@ -117,17 +108,16 @@ public:
     round_count_(0),
     soul_time_(1){}
 
-    bool IsHero() const override
-    { return 0; }
-    int Power() const override 
-    { return atk_; }
+    bool IsHero() const override { return 0; }
+    int Power() const override { return atk_; }
+    
     void OnTurn(BattleContext& ctx) override;
-    void BeginTurn(BattleContext& ctx);
-
+    //新函数，用来处理每回合刚开始龙需要做的事情，比如石化和形态切换
+    void BeginTurn(BattleContext& ctx);     
     int TakeDamage(int damage) override;
 };
 
-//龙灵
+// 龙灵 ---------------------------------------------------
 class Soul : public Unit
 {
 private:
@@ -136,15 +126,12 @@ public:
     Soul(std::string id):
     Unit(id,"龙灵",90,28),physical_resistance_(0.3){}
 
-    bool IsHero() const override
-    { return 0; }
-    int Power() const override 
-    { return atk_; }
-    void OnTurn(BattleContext& ctx) override;
+    bool IsHero() const override { return 0; }
+    int Power() const override  { return atk_; }
 
+    void OnTurn(BattleContext& ctx) override;
     int TakeDamage(int damage) override;
 };
-
 
 }  // namespace abyss
 

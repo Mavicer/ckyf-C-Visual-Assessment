@@ -10,30 +10,27 @@
 
 namespace abyss {
 
-class BattleField : public BattleContext
+class BattleField : public BattleContext 
 {
 private:
     ArmyManager& army_;
-    std::string petrified_id_;
-    int petrified_num_ = 0;
+    std::string petrified_id_;  //石化对象
+    int petrified_num_ = 0;     //石化剩余回合数
 
 public:
+    //构造函数，创建战场
     BattleField(ArmyManager& army) : army_(army) {}
 
     std::vector<Unit*> AliveOf(bool hero_side) override
-    {
-        return army_.AliveOf(hero_side);
-    }
+        { return army_.AliveOf(hero_side); }  //借用army里的函数
 
-    void SpawnEnemy(const std::string& id,
-    const std::string& name,int hp, int atk) override
-    {}
+    void SpawnEnemy(const std::string& id,const std::string& name,
+        int hp, int atk) override {}
 
     void SpawnEnemyUnit(std::shared_ptr<Unit> unit) override
-    {
-        army_.AddEnemy(unit);
-    }
+        { army_.AddEnemy(unit); }   //借用army里的函数
 
+    //这个函数只进行石化参数的初始化以及事件输出，具体实现在下一条函数SkipTurn
     void Petrify(const std::string& unit_id, int turns) override
     {
         petrified_id_ = unit_id;
@@ -49,27 +46,31 @@ public:
             return 1;
         }
         else
-        {
-            return 0;
-        }
+        { return 0; }
     }
 
+    //该函数获取的剩余石化回合数交给艾琳判断是否应该净化（仍然在battle.cpp中实现）
     int GetPetrified_num() const
-    {return petrified_num_;}
+    { return petrified_num_; }    
 
+    //净化函数：剩余石化回合数清零
     void Clean()
-    {   
-        petrified_num_ = 0;
-    }
+    { petrified_num_ = 0; }
 };
 
-bool RunBattle(ArmyManager& army)
-{
-    BattleField battlefield(army);
-    bool once_soul = 0;
 
-    while (true)
+//使用引用，直接操作战场而不是复制一个再操作
+bool RunBattle(ArmyManager& army)   
+{
+    //构造函数创建战场（叫battlefield）
+    BattleField battlefield(army); 
+
+    //检查是否出现过龙灵
+    bool once_soul = 0;   
+
+    while (true)    
     {
+        //若有龙，每一回合一开始就完成切换，调用负责处理回合开始事务的BeginTurn
         for (Unit* enemy : army.AliveOf(0))
         {
             if (enemy->Id() == "dragon")
@@ -77,68 +78,62 @@ bool RunBattle(ArmyManager& army)
                 ((Dragon*)enemy)->BeginTurn(battlefield);
                 break;
             }
-        }//一开始就完成切换
+        }
 
-        std::vector<Unit*> enemies_0 = army.AliveOf(false);
-        std::vector<Unit*> heroes_0 = army.AliveOf(true);
+        std::vector<Unit*> enemies_0 = army.AliveOf(0);
+        std::vector<Unit*> heroes_0 = army.AliveOf(1);
 
         for (Unit* enemy :enemies_0)
         {
             if(enemy->Id() == "soul")
             {
-                once_soul = 1;
+                once_soul = 1;  //出现龙灵了！
                 break;
             }
         }
 
+        //出现龙灵后，精灵的祝福
         if (once_soul == 1)
         {
             for (Unit* hero : heroes_0)
-            {hero->Heal(12);}
+            { hero->Heal(12); }
         }
 
-        // 我方行动
+// 我方行动 -----------------------------------------------------
+
         std::vector<Unit*> heroes = army.AliveOf(true);
 
         for (Unit* hero : heroes)
         {
-            //如果队伍中有人被石化，跳过该英雄的这一轮并且跳过艾琳的一轮
-            //相当于艾琳用一次治疗的机会，减少了一轮英雄石化
             if (battlefield.SkipTurn(hero->Id()))
-            {
-                continue;
-            }
+            { continue; }   //若轮到被石化的英雄，跳过这一轮
 
             if (hero->Id() == "cleric" && battlefield.GetPetrified_num() > 0)
             {
                 battlefield.Clean();
-                continue;
+                continue;   //净化后艾琳本回合不治疗直接跳过
             }
-
             hero->OnTurn(battlefield);
         }
 
-        // 敌军全灭，我方胜利
-        if (army.AliveOf(false).empty())
-        {
-            return true;
-        }
+        // 敌军全灭?那我方胜利
+        if (army.AliveOf(0).empty())
+        {return true;}
 
-        // 敌方行动
+// 敌方行动 -----------------------------------------------------
+        
         std::vector<Unit*> enemies = army.AliveOf(false);
 
         for (Unit* enemy : enemies)
-        {
-            enemy->OnTurn(battlefield);
-        }
+        { enemy->OnTurn(battlefield); }
 
-        // 我军全灭，我方失败
-        if (army.AliveOf(true).empty())
-        {
-            return false;
-        }
+        // 我军全灭?那我方失败
+        if (army.AliveOf(1).empty())
+        {return false;}
     }
 }
+
+
 
 void RunAllStages()
 {
@@ -147,12 +142,9 @@ void RunAllStages()
     ArmyManager army1;
 
     Stage1(army1);
-    SpawnHeroes(army1);
 
     if (RunBattle(army1) == false)
-    {
-        return;
-    }
+    {return;}
 
     //-----------------------------------
 
@@ -161,12 +153,9 @@ void RunAllStages()
     ArmyManager army2;
 
     Stage2(army2);
-    SpawnHeroes(army2);
     
     if (RunBattle(army2) == false)
-    {
-        return;
-    }
+    {return;}
 
     //-----------------------------------
     
@@ -175,14 +164,11 @@ void RunAllStages()
     ArmyManager army3;
 
     Stage3(army3);
-    SpawnHeroes(army3);
 
     if (RunBattle(army3) == false)
-    {
-        std::cout << "LOSE\n";
-        return;
-    }
+    {std::cout << "LOSE\n";}
+    else
+    {std::cout << "WIN\n";}
 
-    std::cout << "WIN\n"; 
     }
 }// namespace abyss
