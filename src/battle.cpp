@@ -15,7 +15,7 @@ class BattleField : public BattleContext
 private:
     ArmyManager& army_;
     std::string petrified_id_;
-    int petrified_num_;
+    int petrified_num_ = 0;
 
 public:
     BattleField(ArmyManager& army) : army_(army) {}
@@ -70,6 +70,15 @@ bool RunBattle(ArmyManager& army)
 
     while (true)
     {
+        for (Unit* enemy : army.AliveOf(0))
+        {
+            if (enemy->Id() == "dragon")
+            {
+                ((Dragon*)enemy)->BeginTurn(battlefield);
+                break;
+            }
+        }//一开始就完成切换
+
         std::vector<Unit*> enemies_0 = army.AliveOf(false);
         std::vector<Unit*> heroes_0 = army.AliveOf(true);
 
@@ -170,8 +179,10 @@ void RunAllStages()
 
     if (RunBattle(army3) == false)
     {
+        std::cout << "LOSE\n";
         return;
-    }    
-}
+    }
 
+    std::cout << "WIN\n"; 
+    }
 }// namespace abyss

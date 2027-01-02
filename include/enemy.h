@@ -122,6 +122,7 @@ public:
     int Power() const override 
     { return atk_; }
     void OnTurn(BattleContext& ctx) override;
+    void BeginTurn(BattleContext& ctx);
 
     int TakeDamage(int damage) override;
 };

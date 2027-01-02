@@ -240,7 +240,7 @@ void Sg::OnTurn(BattleContext& ctx)
 
 //----------------------------------------------------
 
-    void Dragon::OnTurn(BattleContext& ctx)
+    void Dragon::BeginTurn(BattleContext& ctx)
     {
         turn_count_++;
 
@@ -268,6 +268,29 @@ void Sg::OnTurn(BattleContext& ctx)
             atk_ = 32;
         }
 
+        if (turn_count_ > 1 && (turn_count_ - 1) % 4 == 0)
+        {
+            std::vector<Unit*> heroes = ctx.AliveOf(1);
+
+            Unit* target = nullptr;
+
+            for (Unit* hero : heroes)
+            {
+                if (target == nullptr || hero->Hp() > target->Hp())
+                {
+                    target = hero;
+                }
+            }
+
+            if (target != nullptr)
+            {
+                ctx.Petrify(target->Id(), 2);
+            }
+        }                
+    }
+
+    void Dragon::OnTurn(BattleContext& ctx)
+    {
         if(Hp() <= 90 && soul_time_ > 0)
         {
             soul_time_--;
@@ -304,26 +327,6 @@ void Sg::OnTurn(BattleContext& ctx)
                 Die(target->Id());
             }
         }
-
-        if (turn_count_ > 1 && (turn_count_ - 1) % 4 == 0)
-        {
-            std::vector<Unit*> heroes = ctx.AliveOf(1);
-
-            Unit* target = nullptr;
-
-            for (Unit* hero : heroes)
-            {
-                if (target == nullptr || hero->Hp() > target->Hp())
-                {
-                    target = hero;
-                }
-            }
-
-            if (target != nullptr)
-            {
-                ctx.Petrify(target->Id(), 2);
-            }
-        }
     }
 
     int Dragon::TakeDamage(int damage)
@@ -339,46 +342,18 @@ void Sg::OnTurn(BattleContext& ctx)
 
     void Soul::OnTurn(BattleContext& ctx)
     {
-        std::vector<Unit*> heroes_1 = ctx.AliveOf(1);
+        std::vector<Unit*> heroes = ctx.AliveOf(1);
 
-        for(Unit* hero : heroes_1)
+        for (Unit* hero : heroes)
         {
-            int damage = hero -> Unit::TakeDamage(20);
+            int damage = hero->Unit::TakeDamage(20);
 
             Attack(Id(), hero->Id(), damage);
 
-            if (!hero->Alive())
+            if (hero->Alive() == 0)
             {
                 Die(hero->Id());
             }
-        }
-
-        std::vector<Unit*> heroes = ctx.AliveOf(1);
-
-        if (heroes.empty())
-        {return;}
-
-        // 先默认指向第一个英雄
-        Unit* target = heroes[0];
-
-        // 如果盾手还活着，优先攻击盾手
-        for (Unit* hero : heroes)
-        {
-            if (hero->Id() == "shield")
-            {
-                target = hero;
-                break;
-            }
-        }
-
-        // 执行攻击
-        int damage = target->TakeDamage(Power());
-
-        Attack(Id(), target->Id(), damage); //report
-
-        if (target->Alive() == 0)
-        {
-            Die(target->Id());
         }
     }
 
