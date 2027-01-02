@@ -268,31 +268,41 @@ void Sg::OnTurn(BattleContext& ctx)
             atk_ = 32;
         }
 
-        std::vector<Unit*> heroes = ctx.AliveOf(1);
-
-        if (heroes.empty())
-        {return;}
-
-        // 先默认指向第一个英雄
-
-        Unit* target = heroes[0];
-        
-        for (Unit* hero : heroes)
+        if(Hp() <= 90 && soul_time_ > 0)
         {
-            if (hero->Id() == "shield")
-            {
-                target = hero;
-                break;
-            }
+            soul_time_--;
+            Heal(max_hp_ - hp_);
+            ctx.SpawnEnemyUnit(std::make_shared<Soul>("soul"));
         }
 
-        int damage = target->TakeDamage(Power());
-
-        Attack(Id(), target->Id(), damage); //report
-
-        if (target->Alive() == 0)
+        if(soul_time_ == 1)
         {
-            Die(target->Id());
+            std::vector<Unit*> heroes = ctx.AliveOf(1);
+
+            if (heroes.empty())
+            {return;}
+
+            // 先默认指向第一个英雄
+
+            Unit* target = heroes[0];
+            
+            for (Unit* hero : heroes)
+            {
+                if (hero->Id() == "shield")
+                {
+                    target = hero;
+                    break;
+                }
+            }
+
+            int damage = target->TakeDamage(Power());
+
+            Attack(Id(), target->Id(), damage); //report
+
+            if (target->Alive() == 0)
+            {
+                Die(target->Id());
+            }
         }
 
         if (turn_count_ > 1 && (turn_count_ - 1) % 4 == 0)
@@ -313,13 +323,6 @@ void Sg::OnTurn(BattleContext& ctx)
             {
                 ctx.Petrify(target->Id(), 2);
             }
-        }
-
-        if(Hp() <= 90 && soul_time_ > 0)
-        {
-            soul_time_--;
-            Heal(max_hp_ - hp_);
-            ctx.SpawnEnemyUnit(std::make_shared<Soul>("soul"));
         }
     }
 

@@ -53,6 +53,14 @@ public:
             return 0;
         }
     }
+
+    int GetPetrified_num() const
+    {return petrified_num_;}
+
+    void Clean()
+    {   
+        petrified_num_ = 0;
+    }
 };
 
 bool RunBattle(ArmyManager& army)
@@ -66,10 +74,19 @@ bool RunBattle(ArmyManager& army)
 
         for (Unit* hero : heroes)
         {
+            //如果队伍中有人被石化，跳过该英雄的这一轮并且跳过艾琳的一轮
+            //相当于艾琳用一次治疗的机会，减少了一轮英雄石化
             if (battlefield.SkipTurn(hero->Id()))
             {
                 continue;
             }
+
+            if (hero->Id() == "cleric" && battlefield.GetPetrified_num() > 0)
+            {
+                battlefield.Clean();
+                continue;
+            }
+
             hero->OnTurn(battlefield);
         }
 
